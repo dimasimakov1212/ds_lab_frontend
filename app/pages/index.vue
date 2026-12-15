@@ -5,10 +5,10 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center">
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-            Автоматизирую рутину, чтобы вы занимались развитием бизнеса
+            Автоматизируем рутину, чтобы вы занимались развитием бизнеса
           </h1>
           <p class="text-lg sm:text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            Внедряю AI-решения, связываю CRM с мессенджерами и настраиваю сбор данных.
+            Внедряем AI-решения, связываем CRM с мессенджерами, настраиваем сбор данных и многое другое.
           </p>
           <NuxtLink 
             to="/contacts"
