@@ -1,0 +1,25 @@
+<template>
+  <div>
+    <!-- Hero-секция (пока заглушка) -->
+    <section class="bg-surface py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+            Автоматизирую рутину, чтобы вы занимались развитием бизнеса
+          </h1>
+          <p class="text-lg sm:text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+            Внедряю AI-решения, связываю CRM с мессенджерами и настраиваю сбор данных.
+          </p>
+          <NuxtLink 
+            to="/contacts"
+            class="inline-flex bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg transition-colors duration-200 font-medium text-lg"
+          >
+            Получить бесплатный аудит
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- Здесь будут остальные секции -->
+  </div>
+</template>
