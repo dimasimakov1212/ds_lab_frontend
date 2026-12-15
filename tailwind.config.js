@@ -11,11 +11,11 @@ export default {
     extend: {
       colors: {
         primary: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
+          50: '#fbceb1',
+          100: '#f5a97a',
+          500: '#f1813b',
+          600: '#e06315',
+          700: '#bb5516',
         },
         surface: '#FAFAFA',
       },
