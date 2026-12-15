@@ -5,11 +5,16 @@
       <div class="flex justify-between items-center h-16">
         
         <!-- Логотип -->
-        <NuxtLink to="/" class="flex items-center gap-2">
-          <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
-            <span class="text-white font-bold text-sm">DS</span>
+        <NuxtLink to="/">
+          <div class="flex flex-col gap-0.5">
+            <div class="flex flex-row items-center gap-2">
+              <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
+                <span class="text-white font-bold text-sm">DS</span>
+              </div>
+              <span class="font-semibold text-gray-700">DS LAB</span>
+            </div>
+            <span class="text-gray-700 text-xs">Digital solutions laboratory</span>
           </div>
-          <span class="font-semibold text-gray-700 hidden sm:inline">DS LAB</span>
         </NuxtLink>
 
         <!-- Десктопная навигация -->
