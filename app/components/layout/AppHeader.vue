@@ -1,6 +1,6 @@
 <!-- components/layout/AppHeader.vue -->
 <template>
-  <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+  <header class="sticky top-0 z-50 bg-[#e9e8de] border-b border-gray-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         
@@ -9,7 +9,7 @@
           <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
             <span class="text-white font-bold text-sm">DS</span>
           </div>
-          <span class="font-semibold text-gray-900 hidden sm:inline">DS LAB</span>
+          <span class="font-semibold text-gray-700 hidden sm:inline">DS LAB</span>
         </NuxtLink>
 
         <!-- Десктопная навигация -->
@@ -74,6 +74,8 @@
 
 <script setup lang="ts">
 import { Menu, X } from 'lucide-vue-next'
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 const menuItems = [
   { name: 'Главная', path: '/' },
