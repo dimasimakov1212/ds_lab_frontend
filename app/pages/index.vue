@@ -30,6 +30,9 @@
     <!-- Секция Почему я -->
     <WhyMeSection />
 
+    <!-- Секция Финальный CTA с формой -->
+    <CtaSection />
+
   </div>
 </template>
 
@@ -37,4 +40,5 @@
 import ProblemsSection from '../components/sections/ProblemsSection.vue'
 import ProcessSection from '../components/sections/ProcessSection.vue'
 import WhyMeSection from '../components/sections/WhyMeSection.vue'
+import CtaSection from '../components/sections/CtaSection.vue'
 </script>
