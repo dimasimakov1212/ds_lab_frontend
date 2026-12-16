@@ -17,7 +17,7 @@ export default {
           600: '#e06315',
           700: '#bb5516',
         },
-        surface: '#FAFAFA',
+        surface: '#eeecec',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
