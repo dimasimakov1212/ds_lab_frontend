@@ -1,6 +1,6 @@
 <!-- components/layout/AppHeader.vue -->
 <template>
-  <header class="sticky top-0 z-50 bg-[#e9e8de] border-b border-gray-100 shadow-sm">
+  <header class="sticky top-0 z-50 bg-[#e2e0d0] border-b border-gray-100 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         
