@@ -21,12 +21,16 @@
       </div>
     </section>
 
-    <!-- Секция проблемы и решения -->
+    <!-- Секция Проблемы и решения -->
     <ProblemsSection />
+
+    <!-- Секция Как мы работаем -->
+    <ProcessSection />
 
   </div>
 </template>
 
 <script setup>
 import ProblemsSection from '../components/sections/ProblemsSection.vue'
+import ProcessSection from '../components/sections/ProcessSection.vue'
 </script>
