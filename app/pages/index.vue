@@ -1,6 +1,7 @@
+<!--app/pages/index.vue-->
 <template>
   <div>
-    <!-- Hero-секция (пока заглушка) -->
+    <!-- Hero-секция -->
     <section class="bg-surface py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center">
@@ -20,6 +21,12 @@
       </div>
     </section>
 
-    <!-- Здесь будут остальные секции -->
+    <!-- Секция проблемы и решения -->
+    <ProblemsSection />
+
   </div>
 </template>
+
+<script setup>
+import ProblemsSection from '../components/sections/ProblemsSection.vue'
+</script>
