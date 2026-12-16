@@ -1,0 +1,113 @@
+<!--app/components/ui/LeadForm.vue-->
+<template>
+  <form @submit.prevent="submitForm" class="max-w-md mx-auto space-y-4">
+    
+    <!-- Имя -->
+    <div>
+      <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+        Ваше имя <span class="text-red-500">*</span>
+      </label>
+      <input 
+        v-model="form.name" 
+        type="text" 
+        id="name" 
+        required
+        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
+        placeholder="Иван Иванов"
+      >
+    </div>
+
+    <!-- Контакт (Телефон, Telegram или Email) -->
+    <div>
+      <label for="contact" class="block text-sm font-medium text-gray-700 mb-1">
+        Телефон, Telegram или Email <span class="text-red-500">*</span>
+      </label>
+      <input 
+        v-model="form.contact" 
+        type="text" 
+        id="contact" 
+        required
+        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
+        placeholder="+7 (999) 000-00-00, @username или email@example.com"
+      >
+    </div>
+
+    <!-- Сообщение (опционально) -->
+    <div>
+      <label for="message" class="block text-sm font-medium text-gray-700 mb-1">
+        Кратко о задаче <span class="text-gray-400 text-xs">(необязательно)</span>
+      </label>
+      <textarea 
+        v-model="form.message" 
+        id="message" 
+        rows="3"
+        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all resize-none"
+        placeholder="Например: нужно связать сайт с AmoCRM"
+      ></textarea>
+    </div>
+
+    <!-- Кнопка отправки -->
+    <button 
+      type="submit" 
+      :disabled="isLoading"
+      class="w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+    >
+      <Loader2 v-if="isLoading" class="w-5 h-5 animate-spin" />
+      <span v-if="isLoading">Отправка...</span>
+      <span v-else>Записаться на бесплатный аудит</span>
+    </button>
+
+    <!-- Сообщение об успехе -->
+    <div v-if="successMessage" class="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
+      <p class="text-green-800 font-medium">{{ successMessage }}</p>
+    </div>
+
+    <!-- Сообщение об ошибке -->
+    <div v-if="errorMessage" class="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
+      <p class="text-red-800 font-medium">{{ errorMessage }}</p>
+    </div>
+    
+    <!-- Согласие на обработку данных -->
+    <p class="text-xs text-gray-500 text-center mt-4">
+      Нажимая кнопку, вы соглашаетесь с 
+      <NuxtLink to="/privacy" class="text-primary-600 hover:underline">политикой конфиденциальности</NuxtLink>.
+    </p>
+  </form>
+</template>
+
+<script setup>
+import { Loader2 } from 'lucide-vue-next'
+
+const form = reactive({
+  name: '',
+  contact: '',
+  message: ''
+})
+
+const isLoading = ref(false)
+const successMessage = ref('')
+const errorMessage = ref('')
+
+const submitForm = async () => {
+  isLoading.value = true
+  errorMessage.value = ''
+  successMessage.value = ''
+
+  try {
+    // Здесь будет реальный запрос к будущему FastAPI
+    // const response = await $fetch('/api/leads', { method: 'POST', body: form })
+    
+    // Имитация задержки сети для демо
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    
+    successMessage.value = 'Спасибо! Мы свяжемся с вами в течение рабочего дня.'
+    form.name = ''
+    form.contact = ''
+    form.message = ''
+  } catch (error) {
+    errorMessage.value = 'Произошла ошибка. Пожалуйста, напишите нам напрямую в Telegram.'
+  } finally {
+    isLoading.value = false
+  }
+}
+</script>
