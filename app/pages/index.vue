@@ -27,10 +27,14 @@
     <!-- Секция Как мы работаем -->
     <ProcessSection />
 
+    <!-- Секция Почему я -->
+    <WhyMeSection />
+
   </div>
 </template>
 
 <script setup>
 import ProblemsSection from '../components/sections/ProblemsSection.vue'
 import ProcessSection from '../components/sections/ProcessSection.vue'
+import WhyMeSection from '../components/sections/WhyMeSection.vue'
 </script>
