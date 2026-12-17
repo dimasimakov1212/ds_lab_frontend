@@ -70,13 +70,23 @@
     <!-- Согласие на обработку данных -->
     <p class="text-xs text-gray-500 text-center mt-4">
       Нажимая кнопку, вы соглашаетесь с 
-      <NuxtLink to="/privacy" class="text-primary-600 hover:underline">политикой конфиденциальности</NuxtLink>.
+      <button 
+        @click="showPrivacy = true" 
+        class="text-primary-600 hover:underline focus:outline-none"
+      >
+        политикой конфиденциальности
+      </button>.
     </p>
+
+    <!-- Модальное окно -->
+    <PrivacyModal :isOpen="showPrivacy" @close="showPrivacy = false" />
   </form>
 </template>
 
 <script setup>
 import { Loader2 } from 'lucide-vue-next'
+
+import PrivacyModal from './PrivacyModal.vue'
 
 const form = reactive({
   name: '',
@@ -87,6 +97,7 @@ const form = reactive({
 const isLoading = ref(false)
 const successMessage = ref('')
 const errorMessage = ref('')
+const showPrivacy = ref(false)
 
 const submitForm = async () => {
   isLoading.value = true
