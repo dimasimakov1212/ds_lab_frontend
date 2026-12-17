@@ -23,11 +23,11 @@
         <div class="text-center mt-8 text-gray-400 text-sm">
           <p>Или напишите нам напрямую:</p>
           <div class="flex items-center justify-center gap-6 mt-3">
-            <a href="mailto:info@ds-devlab.ru" class="hover:text-white transition-colors flex items-center gap-2">
+            <a href="`mailto:${contacts.email}`" class="hover:text-white transition-colors flex items-center gap-2">
               <Mail class="w-4 h-4" />
               info@ds-devlab.ru
             </a>
-            <a href="https://t.me/your_username" target="_blank" class="hover:text-white transition-colors flex items-center gap-2">
+            <a href="contacts.telegramUrl" target="_blank" class="hover:text-white transition-colors flex items-center gap-2">
               <Send class="w-4 h-4" />
               Telegram
             </a>
@@ -42,4 +42,5 @@
 <script setup>
 import { Mail, Send } from 'lucide-vue-next'
 import LeadForm from '../ui/LeadForm.vue'
+import { contacts } from '~/config/contacts'
 </script>

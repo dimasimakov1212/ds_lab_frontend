@@ -39,8 +39,8 @@
                 </div>
                 <div>
                   <p class="text-sm text-gray-500 mb-1">Email</p>
-                  <a href="mailto:info@ds-devlab.ru" class="text-gray-900 font-medium hover:text-primary-600 transition-colors">
-                    info@ds-devlab.ru
+                  <a :href="`mailto:${contacts.email}`" class="text-gray-900 font-medium hover:text-primary-600 transition-colors">
+                    {{ contacts.email }}
                   </a>
                   <p class="text-sm text-gray-500 mt-1">Отвечаем в течение рабочего дня</p>
                 </div>
@@ -53,8 +53,8 @@
                 </div>
                 <div>
                   <p class="text-sm text-gray-500 mb-1">Telegram</p>
-                  <a href="https://t.me/your_username" target="_blank" class="text-gray-900 font-medium hover:text-primary-600 transition-colors">
-                    @your_username
+                  <a :href="contacts.telegramUrl" target="_blank" class="text-gray-900 font-medium hover:text-primary-600 transition-colors">
+                    {{ contacts.telegram }}
                   </a>
                   <p class="text-sm text-gray-500 mt-1">Самый быстрый способ связи</p>
                 </div>
@@ -67,10 +67,10 @@
                 </div>
                 <div>
                   <p class="text-sm text-gray-500 mb-1">Телефон</p>
-                  <a href="tel:+79991234567" class="text-gray-900 font-medium hover:text-primary-600 transition-colors">
-                    +7 (999) 123-45-67
+                  <a :href="`tel:${contacts.phoneRaw}`" class="text-gray-900 font-medium hover:text-primary-600 transition-colors">
+                    {{ contacts.phone }}
                   </a>
-                  <p class="text-sm text-gray-500 mt-1">Пн-Пт, 10:00 - 19:00 (МСК)</p>
+                  <p class="text-sm text-gray-500 mt-1">{{ contacts.workHours.days }}, {{ contacts.workHours.time }} ({{ contacts.workHours.timezone }})</p>
                 </div>
               </div>
 
@@ -81,8 +81,8 @@
                 </div>
                 <div>
                   <p class="text-sm text-gray-500 mb-1">Время работы</p>
-                  <p class="text-gray-900 font-medium">Понедельник - Пятница</p>
-                  <p class="text-sm text-gray-500 mt-1">10:00 - 19:00 по московскому времени</p>
+                  <p class="text-gray-900 font-medium">{{ contacts.workHours.days }}</p>
+                  <p class="text-sm text-gray-500 mt-1">{{ contacts.workHours.time }} по московскому времени</p>
                 </div>
               </div>
             </div>
@@ -94,11 +94,11 @@
                 Реквизиты
               </h3>
               <div class="space-y-2 text-sm text-gray-600">
-                <p><span class="font-medium text-gray-900">ИП:</span> Фамилия Имя Отчество</p>
-                <p><span class="font-medium text-gray-900">ИНН:</span> 123456789012</p>
-                <p><span class="font-medium text-gray-900">ОГРНИП:</span> 123456789012345</p>
-                <p><span class="font-medium text-gray-900">Расчетный счет:</span> 40702810XXXXXXXXXX</p>
-                <p><span class="font-medium text-gray-900">Банк:</span> ПАО Сбербанк, г. Москва</p>
+                <p><span class="font-medium text-gray-900">ИП:</span> {{ contacts.legal.name }}</p>
+                <p><span class="font-medium text-gray-900">ИНН:</span> {{ contacts.legal.inn }}</p>
+                <p><span class="font-medium text-gray-900">ОГРНИП:</span> {{ contacts.legal.ogrnip }}</p>
+                <p><span class="font-medium text-gray-900">Расчетный счет:</span> {{ contacts.legal.account }}</p>
+                <p><span class="font-medium text-gray-900">Банк:</span> {{ contacts.legal.bank }}</p>
                 <p class="text-xs text-gray-500 mt-3">Работаем по договору. Предоставляем все закрывающие документы.</p>
               </div>
             </div>
@@ -117,7 +117,7 @@
               <div class="mt-6 pt-6 border-t border-gray-200 text-center">
                 <p class="text-sm text-gray-500">
                   Или напишите нам напрямую в 
-                  <a href="https://t.me/your_username" target="_blank" class="text-primary-600 hover:underline font-medium">
+                  <a :href="contacts.telegramUrl" target="_blank" class="text-primary-600 hover:underline font-medium">
                     Telegram
                   </a>
                 </p>
@@ -175,4 +175,5 @@ import {
   Mail, Send, Phone, Clock, FileText, Shield, FileCheck, Headphones 
 } from 'lucide-vue-next'
 import LeadForm from '../components/ui/LeadForm.vue'
+import { contacts } from '~/config/contacts'
 </script>
