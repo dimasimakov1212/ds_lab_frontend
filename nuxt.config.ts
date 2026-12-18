@@ -9,6 +9,16 @@ export default defineNuxtConfig({
   components: [
     { path: '~/app/components', pathPrefix: false }
   ],
+
+  // Защита скрытой страницы от индексации на уровне сервера
+  routeRules: {
+    '/stats-s12d12': {
+      robots: false,
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow'
+      }
+    }
+  },
   
   // Настройки<head> (заголовок, описание, шрифты)
   app: {
