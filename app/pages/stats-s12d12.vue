@@ -30,15 +30,15 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
             <p class="text-sm text-gray-500 mb-2">Посещений сегодня</p>
-            <p class="text-3xl font-bold text-gray-900">—</p>
+            <p class="text-3xl font-bold text-gray-900">{{ stats.today_visits }}</p>
           </div>
           <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
             <p class="text-sm text-gray-500 mb-2">Новых заявок</p>
-            <p class="text-3xl font-bold text-primary-600">—</p>
+            <p class="text-3xl font-bold text-primary-600">{{ stats.leads_count }}</p>
           </div>
           <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
             <p class="text-sm text-gray-500 mb-2">Конверсия</p>
-            <p class="text-3xl font-bold text-gray-900">—%</p>
+            <p class="text-3xl font-bold text-gray-900">{{ stats.conversion }}%</p>
           </div>
         </div>
 
@@ -69,10 +69,29 @@ useHead({
 const adminToken = useCookie('ds_lab_admin_token')
 const isAuthenticated = computed(() => !!adminToken.value)
 
-// Активируем режим админа при входе
+const stats = ref({
+  today_visits: 0,
+  leads_count: 0,
+  conversion: 0
+})
+
+const fetchStats = async () => {
+  try {
+    const data = await $fetch('http://localhost:8000/api/analytics/stats', {
+      headers: {
+      },
+      credentials: 'include' // отправляем cookie с токеном!
+    })
+    stats.value = data
+  } catch (error) {
+    console.error('Failed to fetch stats', error)
+  }
+}
+
 onMounted(() => {
   if (isAuthenticated.value) {
     localStorage.setItem('ds_lab_is_admin', 'true')
+    fetchStats()
   }
 })
 
