@@ -13,10 +13,16 @@ export default defineNuxtConfig({
   // Защита скрытой страницы от индексации на уровне сервера
   routeRules: {
     '/stats-s12d12': {
-      robots: false,
       headers: {
         'X-Robots-Tag': 'noindex, nofollow'
       }
+    }
+  },
+
+  runtimeConfig: {
+    public: {
+      // Берем из .env, а если там пусто, используем localhost как fallback
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:8000'
     }
   },
   
