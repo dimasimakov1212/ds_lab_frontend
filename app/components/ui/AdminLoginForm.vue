@@ -71,9 +71,11 @@ const submitPassword = async () => {
   isLoading.value = true
   errorMessage.value = ''
 
+  const config = useRuntimeConfig()
+
   try {
     // Запрос к FastAPI бэкенду
-    const response = await $fetch('http://localhost:8000/api/auth/login', {
+    const response = await $fetch(`${config.public.apiBase}/api/auth/login`, {
       method: 'POST',
       body: { password: password.value }
     })
