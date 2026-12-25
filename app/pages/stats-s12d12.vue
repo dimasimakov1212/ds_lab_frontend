@@ -82,10 +82,10 @@
 
         <!-- Контент вкладок -->
         <div v-if="activeTab === 'visits'">
-          <VisitsTable :visits="visits" @refresh="fetchAllData" />
+          <VisitsTable :visits="visits" :error="fetchStatsError" @refresh="fetchStatsData" />
         </div>
         <div v-else>
-          <LeadsTable :leads="leads" @refresh="fetchAllData" @view-lead="openLeadModal" />
+          <LeadsTable :leads="leads" :error="fetchLeadsError" @refresh="fetchLeadsData" @view-lead="openLeadModal" />
         </div>
 
         <!-- Модалка просмотра заявки -->
@@ -117,9 +117,13 @@ const leads = ref([])
 const isModalOpen = ref(false)
 const selectedLead = ref(null)
 
-const fetchAllData = async () => {
+const fetchStatsError = ref(false)
+const fetchLeadsError = ref(false)
+
+const fetchStatsData = async () => {
+  fetchStatsError.value = false
+
   try {
-    // 1. Статистика (счетчики + визиты)
     const statsData = await $fetch(`${config.public.apiBase}/api/analytics/stats`, { credentials: 'include' })
     stats.value = {
       today_visits: statsData.today_visits,
@@ -129,12 +133,25 @@ const fetchAllData = async () => {
     }
     visits.value = statsData.recent_visits || []
 
-    // 2. Заявки
+  } catch (error) {
+    console.error('Failed to fetch data:', error)
+    fetchStatsError.value = true
+
+    if (error.response?.status === 401) logout()
+  }
+}
+
+const fetchLeadsData = async () => {
+  fetchLeadsError.value = false
+
+  try {
     const leadsData = await $fetch(`${config.public.apiBase}/api/leads/`, { credentials: 'include' })
     leads.value = leadsData || []
 
   } catch (error) {
     console.error('Failed to fetch data:', error)
+    fetchLeadsError.value = true
+
     if (error.response?.status === 401) logout()
   }
 }
@@ -152,7 +169,8 @@ const closeLeadModal = () => {
 onMounted(() => {
   if (isAuthenticated.value) {
     localStorage.setItem('ds_lab_is_admin', 'true')
-    fetchAllData()
+    fetchStatsData()
+    fetchLeadsData()
   }
 })
 
