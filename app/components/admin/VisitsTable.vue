@@ -29,9 +29,24 @@
               </span>
             </td>
           </tr>
-          <tr v-if="visits.length === 0">
-            <td colspan="4" class="px-6 py-8 text-center text-gray-500">Пока нет записей.</td>
+
+          <!-- Вариант А: Ошибка загрузки -->
+          <tr v-if="error">
+            <td colspan="4" class="px-6 py-8 text-center text-red-600 font-medium">
+              ⚠️ Не удалось загрузить данные. Проверьте соединение с сервером.
+              <button @click="$emit('refresh')" class="ml-2 text-primary-600 underline hover:text-primary-800">
+                Попробовать снова
+              </button>
+            </td>
           </tr>
+          
+          <!-- Вариант Б: Данных действительно нет -->
+          <tr v-else-if="visits.length === 0">
+            <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+              Пока нет записей.
+            </td>
+          </tr>
+          
         </tbody>
       </table>
     </div>
@@ -42,8 +57,10 @@
 import { RefreshCw } from 'lucide-vue-next'
 
 defineProps({
-  visits: { type: Array, default: () => [] }
+  visits: { type: Array, default: () => [] },
+  error: { type: Boolean, default: false }
 })
+
 defineEmits(['refresh'])
 
 const formatDate = (dateString) => {

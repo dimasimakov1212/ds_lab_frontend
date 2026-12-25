@@ -34,9 +34,24 @@
               </span>
             </td>
           </tr>
-          <tr v-if="leads.length === 0">
-            <td colspan="4" class="px-6 py-8 text-center text-gray-500">Пока нет заявок. Заполните форму на сайте, чтобы они появились здесь.</td>
+
+          <!-- Вариант А: Ошибка загрузки -->
+          <tr v-if="error">
+            <td colspan="4" class="px-6 py-8 text-center text-red-600 font-medium">
+              ⚠️ Не удалось загрузить заявки. Проверьте соединение с сервером.
+              <button @click="$emit('refresh')" class="ml-2 text-primary-600 underline hover:text-primary-800">
+                Попробовать снова
+              </button>
+            </td>
           </tr>
+          
+          <!-- Вариант Б: Заявок действительно нет -->
+          <tr v-else-if="leads.length === 0">
+            <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+              Пока нет заявок.
+            </td>
+          </tr>
+
         </tbody>
       </table>
     </div>
@@ -47,8 +62,10 @@
 import { RefreshCw } from 'lucide-vue-next'
 
 defineProps({
-  leads: { type: Array, default: () => [] }
+  leads: { type: Array, default: () => [] },
+  error: { type: Boolean, default: false }
 })
+
 defineEmits(['refresh', 'view-lead'])
 
 const statusLabel = (status) => {
