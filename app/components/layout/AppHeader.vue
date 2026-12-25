@@ -33,7 +33,10 @@
         <!-- Кнопка CTA (десктоп) -->
         <NuxtLink 
           to="/contacts" 
-          class="hidden md:inline-flex bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 font-medium text-sm"
+          :class="[
+            'hidden md:inline-flex bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 font-medium text-sm',
+            route.path === '/contacts' ? 'invisible pointer-events-none' : ''
+          ]"
         >
           Обсудить задачу
         </NuxtLink>
@@ -64,10 +67,14 @@
           >
             {{ item.name }}
           </NuxtLink>
+          
           <NuxtLink 
             to="/contacts"
             @click="closeMobileMenu"
-            class="block mt-4 bg-primary-600 hover:bg-primary-700 text-white px-4 py-3 rounded-lg transition-colors duration-200 font-medium text-center"
+            :class="[
+              'block mt-4 bg-primary-600 hover:bg-primary-700 text-white px-4 py-3 rounded-lg transition-colors duration-200 font-medium text-center',
+              route.path === '/contacts' ? 'invisible pointer-events-none h-0 py-0 mt-0 overflow-hidden' : ''
+            ]"
           >
             Обсудить задачу
           </NuxtLink>
