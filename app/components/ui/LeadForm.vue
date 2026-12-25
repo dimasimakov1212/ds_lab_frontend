@@ -116,13 +116,25 @@ const submitForm = async () => {
     })
     
     // Успех!
-    successMessage.value = 'Спасибо! Мы свяжемся с вами в течение рабочего дня.'
+    successMessage.value = 'Заявка отправлена! Мы свяжемся с вами в ближайшее время.'
     form.name = ''
     form.contact = ''
     form.message = ''
+    
   } catch (error) {
     console.error('Lead submission failed:', error)
-    errorMessage.value = 'Произошла ошибка. Пожалуйста, напишите нам напрямую в Telegram.'
+    
+    // 1. Пытаемся получить конкретное сообщение об ошибке от FastAPI
+    const backendMessage = error.data?.detail || error.response?._data?.detail
+    
+    if (backendMessage) {
+      // Показываем то, что вернул бэкенд (например, "Ошибка базы данных...")
+      errorMessage.value = backendMessage
+    } else {
+      // 2. Фолбэк на случай, если бэкенд вообще недоступен (сетевая ошибка, 502 Bad Gateway и т.д.)
+      errorMessage.value = 'Не удалось связаться с сервером. Пожалуйста, попробуйте позже или напишите нам напрямую в Telegram.'
+    }
+    
   } finally {
     isLoading.value = false
   }
