@@ -85,10 +85,10 @@
               </thead>
               <tbody class="divide-y divide-gray-100">
                 <tr v-for="visit in recentVisits" :key="visit.id" class="hover:bg-gray-50 transition-colors">
-                  <td class="px-6 py-4 font-medium text-gray-900">{{ visit.path }}</td>
-                  <td class="px-6 py-4 text-gray-500">{{ formatDate(visit.created_at) }}</td>
-                  <td class="px-6 py-4 text-gray-500 truncate max-w-xs">{{ visit.referer || 'Прямой заход' }}</td>
-                  <td class="px-6 py-4">
+                  <td class="px-6 py-2 font-medium text-gray-900">{{ visit.path }}</td>
+                  <td class="px-6 py-2 text-gray-500">{{ formatDate(visit.created_at) }}</td>
+                  <td class="px-6 py-2 text-gray-500 truncate max-w-xs">{{ visit.referer || 'Прямой заход' }}</td>
+                  <td class="px-6 py-2">
                     <span 
                       :class="visit.is_admin ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'"
                       class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
