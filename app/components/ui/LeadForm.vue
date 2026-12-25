@@ -85,8 +85,9 @@
 
 <script setup>
 import { Loader2 } from 'lucide-vue-next'
-
 import PrivacyModal from './PrivacyModal.vue'
+
+const config = useRuntimeConfig()
 
 const form = reactive({
   name: '',
@@ -105,17 +106,22 @@ const submitForm = async () => {
   successMessage.value = ''
 
   try {
-    // Здесь будет реальный запрос к будущему FastAPI
-    // const response = await $fetch('/api/leads', { method: 'POST', body: form })
+    await $fetch(`${config.public.apiBase}/api/leads/`, {
+      method: 'POST',
+      body: {
+        name: form.name,
+        contact: form.contact,
+        message: form.message
+      }
+    })
     
-    // Имитация задержки сети для демо
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
+    // Успех!
     successMessage.value = 'Спасибо! Мы свяжемся с вами в течение рабочего дня.'
     form.name = ''
     form.contact = ''
     form.message = ''
   } catch (error) {
+    console.error('Lead submission failed:', error)
     errorMessage.value = 'Произошла ошибка. Пожалуйста, напишите нам напрямую в Telegram.'
   } finally {
     isLoading.value = false
