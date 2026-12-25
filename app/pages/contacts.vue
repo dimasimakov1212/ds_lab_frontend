@@ -10,6 +10,17 @@
         <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">
           Готовы обсудить ваш проект? Оставьте заявку, и мы свяжемся с вами в течение рабочего дня для бесплатной консультации.
         </p>
+        
+        <!-- Кнопка быстрого скролла для мобильных (сразу под заголовком) -->
+        <div class="md:hidden mt-8">
+          <button 
+            @click="scrollToForm"
+            class="w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 shadow-md active:scale-95"
+          >
+            <ArrowDown class="w-5 h-5" />
+            Перейти к форме заявки
+          </button>
+        </div>
       </div>
     </section>
 
@@ -87,6 +98,17 @@
               </div>
             </div>
 
+            <!-- Вторая кнопка скролла (перед реквизитами, если пользователь уже дочитал до сюда) -->
+            <div class="md:hidden mb-8">
+              <button 
+                @click="scrollToForm"
+                class="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2 shadow-md active:scale-95"
+              >
+                <Send class="w-5 h-5" />
+                Оставить заявку
+              </button>
+            </div>
+
             <!-- Реквизиты ИП -->
             <div class="bg-surface border border-gray-100 rounded-xl p-6">
               <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
@@ -104,9 +126,10 @@
             </div>
           </div>
 
+          <!-- ref="formSection" для скролла -->
           <!-- Правая колонка: Форма заявки -->
-          <div>
-            <div class="bg-surface border border-gray-100 rounded-xl p-6 sm:p-8 sticky top-8">
+          <div ref="formSection" id="contact-form" class="scroll-mt-8">
+            <div class="bg-surface border border-gray-100 rounded-xl p-6 sm:p-8 md:sticky md:top-8">
               <h2 class="text-2xl font-bold text-gray-900 mb-2">Оставьте заявку</h2>
               <p class="text-gray-600 mb-6">
                 Заполните форму, и мы свяжемся с вами для обсуждения вашего проекта.
@@ -172,8 +195,21 @@
 
 <script setup>
 import { 
-  Mail, Send, Phone, Clock, FileText, Shield, FileCheck, Headphones 
+  Mail, Send, Phone, Clock, FileText, Shield, FileCheck, Headphones, ArrowDown 
 } from 'lucide-vue-next'
 import LeadForm from '../components/ui/LeadForm.vue'
 import { contacts } from '~/config/contacts'
+
+// Ссылка на элемент формы для скролла
+const formSection = ref(null)
+
+// Функция плавного скролла
+const scrollToForm = () => {
+  if (formSection.value) {
+    formSection.value.scrollIntoView({ 
+      behavior: 'smooth', 
+      block: 'start' 
+    })
+  }
+}
 </script>
